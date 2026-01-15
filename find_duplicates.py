@@ -11,7 +11,7 @@ import time
 types_files = (
     ".png", ".pdf",  ".txt", ".jpeg", ".jpg", ".epub", ".fb2", ".gif",
     ".svg", ".mp4", ".mov", ".avi", ".mkv", ".3gp", ".webp", ".mp3",
-    ".wav", ".aiff", ".aif", ".flac", "ogg", ".aac", ".m4a", ".m4a"
+    ".wav", ".aiff", ".aif", ".flac", ".ogg", ".aac", ".m4a"
 )
 
 
@@ -65,6 +65,20 @@ def preview_file(filepath: Path):
                     ['xdg-open', str(filepath)],
                     stdout=subprocess.DEVNULL,
                     stderr=subprocess.DEVNULL
+                )
+            except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+                pass
+
+        elif mime_type and mime_type.startswith('audio/'):
+            # Аудио: пытаемся открыть через системный плеер или консольный плеер
+            try:
+                # 1. Пробуем системный плеер (через xdg-open)
+                subprocess.run(
+                    ['xdg-open', str(filepath)],
+                    check=True,
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                    timeout=1
                 )
             except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
                 pass
