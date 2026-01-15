@@ -10,7 +10,8 @@ import time
 # The types of files we are looking for
 types_files = (
     ".png", ".pdf",  ".txt", ".jpeg", ".jpg", ".epub", ".fb2", ".gif",
-    ".svg", ".mp4", ".mov", ".avi", ".mkv", ".3gp", ".webp"
+    ".svg", ".mp4", ".mov", ".avi", ".mkv", ".3gp", ".webp", ".mp3",
+    ".wav", ".aiff", ".aif", ".flac", "ogg", ".aac", ".m4a", ".m4a"
 )
 
 
